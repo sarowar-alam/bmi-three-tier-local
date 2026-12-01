@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import api from '../api';
+import { todayLocal } from '../dates';
 
 export default function MeasurementForm({ onSaved }) {
-  const getTodayDate = () => new Date().toISOString().split('T')[0];
-  const [f, sf] = useState({ weightKg: 70, heightCm: 175, age: 30, sex: 'male', activity: 'moderate', measurementDate: getTodayDate() });
+  const [f, sf] = useState({ weightKg: 70, heightCm: 175, age: 30, sex: 'male', activity: 'moderate', measurementDate: todayLocal() });
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -40,7 +40,7 @@ export default function MeasurementForm({ onSaved }) {
             value={f.measurementDate}
             onChange={e => sf({ ...f, measurementDate: e.target.value })}
             required
-            max={new Date().toISOString().split('T')[0]}
+            max={todayLocal()}
           />
         </div>
       </div>

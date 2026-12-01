@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import MeasurementForm from './components/MeasurementForm';
 import TrendChart from './components/TrendChart';
 import api from './api';
+import { parseDay } from './dates';
 
 // Returns a text color token based on BMI category
 function getBmiTextColor(category) {
@@ -16,7 +17,7 @@ function getBmiTextColor(category) {
 
 function formatDate(raw) {
   if (!raw) return 'N/A';
-  const d = new Date(raw);
+  const d = parseDay(raw);
   return isNaN(d) ? 'N/A' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 

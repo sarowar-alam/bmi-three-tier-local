@@ -848,7 +848,9 @@ function Invoke-StopMode {
             Write-Ok 'Database container and volume removed'
         }
     } elseif ($StopDatabase) {
-        if (Get-ContainerInfo) {
+        if ((Invoke-Native docker @('info') -AllowFailure).ExitCode -ne 0) {
+            Write-Warn "Docker is not running, so container '$ContainerName' could not be checked (it is not running if the Docker engine is stopped)."
+        } elseif (Get-ContainerInfo) {
             Invoke-Native docker @('stop', $ContainerName) | Out-Null
             Write-Ok "Container '$ContainerName' stopped (data kept)"
         } else {

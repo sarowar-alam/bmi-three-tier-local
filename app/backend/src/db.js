@@ -1,4 +1,7 @@
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// Return DATE columns as 'YYYY-MM-DD' strings so JSON output has no time-zone shift
+types.setTypeParser(1082, v => v);
 
 // Fail fast if DATABASE_URL is missing — avoids cryptic connection errors later
 if (!process.env.DATABASE_URL) {

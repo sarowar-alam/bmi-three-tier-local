@@ -18,12 +18,12 @@ router.post('/measurements', async (req, res) => {
 
     // calculateMetrics throws on bad input — caught below and returned as 400
     const metrics = calculateMetrics({ weightKg, heightCm, age, sex, activity });
-    const date    = measurementDate || new Date().toISOString().split('T')[0];
+    const date    = measurementDate || null;
 
     const sql    = `INSERT INTO measurements
                       (weight_kg, height_cm, age, sex, activity_level,
                        bmi, bmi_category, bmr, daily_calories, measurement_date, created_at)
-                    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10, now())
+                    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,COALESCE($10::date, CURRENT_DATE), now())
                     RETURNING *`;
     const values = [
       weightKg, heightCm, age, sex, activity,

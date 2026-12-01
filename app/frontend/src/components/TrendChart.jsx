@@ -12,6 +12,7 @@ import {
   Filler,
 } from 'chart.js';
 import api from '../api';
+import { parseDay } from '../dates';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler);
 
@@ -27,7 +28,7 @@ export default function TrendChart() {
         if (!rows || rows.length === 0) { setLoading(false); return; }
         setChartData({
           labels: rows.map(r =>
-            new Date(r.day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+            parseDay(r.day).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
           ),
           datasets: [{
             label: 'Average BMI',
