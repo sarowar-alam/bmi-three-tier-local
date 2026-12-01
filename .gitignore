@@ -6,3 +6,4 @@ dist/
 *.pem
 *.key
 .DS_Store
+.run/

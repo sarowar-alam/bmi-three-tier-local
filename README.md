@@ -1,53 +1,57 @@
 # Module 1, Live Class 1: Course Overview, Lab and AI Workspace Setup
 
-This document is a complete, self-contained guide to the first live class of the *AI Native DevOps* course. It covers the course roadmap, the single three-tier application used in every module, onboarding to a cloud account and Git, setting up AI tooling safely, and running the application locally and over a public URL.
+A complete, self-contained guide to the first live class of the *AI Native DevOps* course. It covers the course roadmap and the single three-tier project, cloud and Git onboarding, the AI workspace, safe AI usage rules, and running the demo application locally with ngrok.
 
-## Table of Contents
+**Goal:** run the project locally, expose it over ngrok, and commit a personal AI usage rules file to the repository.
 
-1. [Overview](#1-overview)
-2. [Course Roadmap](#2-course-roadmap)
-3. [The Project: BMI Health Tracker](#3-the-project-bmi-health-tracker)
-4. [Prerequisites](#4-prerequisites)
-5. [Cloud Account Onboarding (AWS)](#5-cloud-account-onboarding-aws)
-6. [Git Repository Onboarding](#6-git-repository-onboarding)
-7. [AI Workspace Setup](#7-ai-workspace-setup)
-8. [Safe AI Usage Rules](#8-safe-ai-usage-rules)
-9. [Run the Application Locally](#9-run-the-application-locally)
-10. [Expose the Application with ngrok](#10-expose-the-application-with-ngrok)
-11. [Troubleshooting](#11-troubleshooting)
-12. [Completion Checklist](#12-completion-checklist)
-13. [What Comes Next](#13-what-comes-next)
+## Topics
 
----
+1. [Course roadmap and the single three-tier project thread](#1-course-roadmap-and-the-single-three-tier-project-thread)
+2. [Cloud account and Git repository onboarding](#2-cloud-account-and-git-repository-onboarding)
+3. [AI coding assistant in the IDE and an AI agent in the terminal](#3-ai-coding-assistant-in-the-ide-and-an-ai-agent-in-the-terminal)
+4. [Safe AI usage rules](#4-safe-ai-usage-rules)
+5. [Running the demo application locally and exposing it with ngrok](#5-running-the-demo-application-locally-and-exposing-it-with-ngrok)
 
-## 1. Overview
+Also: [Completion checklist](#completion-checklist) and [What comes next](#what-comes-next).
 
-| Item | Detail |
+## Files in this folder
+
+| File | Purpose |
 |---|---|
-| Course | AI Native DevOps: From Fundamentals to Advanced Practices |
-| Module | 1. DevOps in the AI Era: Setup and Role Map |
-| Session | Live Class 1: Course Overview, Lab and AI Workspace Setup |
-| Project thread | My First Live Website |
-
-**Topics covered**
-
-- Course roadmap and the single three-tier project used across all modules
-- Cloud account and Git repository onboarding
-- An AI coding assistant in the IDE and an AI agent in the terminal
-- Safe AI usage rules: never paste secrets, verify every command, review every change
-- Running the DevOps demo application locally and exposing it with ngrok
-
-**Goal:** the application runs locally, is reachable through a public ngrok URL, and a personal AI usage rules file is committed to the repository.
-
-**Outcome:** a working local lab, a configured cloud account, a Git repository, two AI tools, and a committed AI usage rules file. Every later module builds on this setup.
+| [README.md](README.md) | This guide |
+| [RoadMap.png](RoadMap.png) | Course roadmap and project journey image |
+| [AI-USAGE-RULES.md](AI-USAGE-RULES.md) | Template for the personal AI usage rules file |
+| [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md) | Manual, step-by-step: run locally and expose with ngrok |
+| [NGROK-IMPLEMENTATION.md](NGROK-IMPLEMENTATION.md) | Automated flow with `Start-BmiApp.ps1` |
+| [Start-BmiApp.ps1](Start-BmiApp.ps1) | PowerShell script that validates, starts and verifies the app |
+| `app/` | The BMI Health Tracker (frontend, backend, database migration) |
 
 ---
 
-## 2. Course Roadmap
+## 1. Course roadmap and the single three-tier project thread
 
 ![Course roadmap: one application, three homes](RoadMap.png)
 
-The course is 22 modules (one per week), 44 live classes and 4 exam weeks across 26 weeks, grouped into 5 milestones.
+### 1.1 Course at a glance
+
+| Item | Detail |
+|---|---|
+| Modules | 22 (one module per week) |
+| Live classes | 44 (two per module) |
+| Exam weeks | 4 (after Modules 4, 9, 14 and 19) |
+| Duration | 26 weeks (about 6 months) |
+| Per module | 2 live classes, 1 quiz, 1 assignment |
+| Projects | 10 real-life projects plus a capstone |
+
+How the course works:
+
+- **One project, end to end.** A single three-tier application is deployed on a VM, automated, containerized and run on Kubernetes. In Module 19 it gains an AI feature.
+- **AI in every module.** Each use of AI is paired with a verification step.
+- **Tool-agnostic AI.** The workflow (generate, review, verify, gate) matters more than any one vendor.
+- **Judgment over typing.** Reviewing plans and catching bad AI output earns more than typing speed.
+- **Cost-safe labs.** Learners manage their own AWS accounts. Budgets and billing alarms are mandatory from Module 2, and every lab ends with a teardown step.
+
+### 1.2 Five milestones
 
 | Milestone | Modules | Focus |
 |---|---|---|
@@ -57,313 +61,168 @@ The course is 22 modules (one per week), 44 live classes and 4 exam weeks across
 | 4. Secure, Reliable and AI-Native Operations | M15 to M19 | DevSecOps, SRE, FinOps, agentic DevOps, LLMOps |
 | 5. Cloud Mastery and Capstone | M20 to M22 | AWS deep dive, capstone build, demo day |
 
-Exam weeks follow Modules 4, 9, 14 and 19.
+### 1.3 The project thread: one application, three homes
 
-### One application, three homes
-
-A single application travels through the whole course. Its code stays the same; only the platform around it changes.
+The same application travels through the whole course. The code stays the same; the platform around it changes.
 
 | Stage | Modules | Where the application runs | What is learned |
 |---|---|---|---|
-| 1. Local | M1 | A developer machine | Run the app, set up the lab and AI tooling |
-| 2. Virtual machines on AWS EC2 | M2 to M4 | EC2 instance(s) with Nginx, Node.js, PostgreSQL | Linux, security groups, IAM, DNS, HTTPS, three-tier deployment |
-| 2b. Automated and hardened | M5 to M9 | EC2 in a VPC behind a load balancer | CI/CD, monitoring, Terraform, auto scaling |
-| 3. Docker | M10 | Containers on EC2 | Dockerfiles, Compose, image scanning |
-| 4. Kubernetes | M11 to M13 | Amazon EKS | Deployments, StatefulSets, Ingress, Helm, GitOps |
-| 5. Secure, reliable, AI-enabled | M15 to M19 | EKS | Security gates, SLOs, cost control, an AI feature |
-| 6. Capstone | M20 to M22 | Production | End-to-end, production-ready delivery |
+| Local | M1 | A developer machine | Run the app, set up the lab and AI tools |
+| Virtual machines on AWS EC2 | M2 to M4 | EC2 with Nginx, Node.js and PostgreSQL | Linux, security groups, IAM, DNS, HTTPS, three-tier deployment |
+| Automated and hardened | M5 to M9 | EC2 in a VPC behind a load balancer | CI/CD, monitoring, Terraform, auto scaling |
+| Docker | M10 | Containers on EC2 | Dockerfiles, Compose, image scanning |
+| Kubernetes | M11 to M13 | Amazon EKS | Deployments, StatefulSets, Ingress, Helm, GitOps |
+| Secure, reliable and AI-enabled | M15 to M19 | EKS | Security gates, SLOs, cost control, an AI feature |
+| Capstone | M20 to M22 | Production | End-to-end, production-ready delivery |
 
-How the course works:
+### 1.4 The application: BMI Health Tracker
 
-- **One project, end to end.** The same three-tier application is deployed on a VM, automated, containerized and run on Kubernetes.
-- **AI in every module.** Each use of AI is paired with a verification step.
-- **Judgment over typing.** Reviewing plans and catching bad AI output matter more than typing speed.
-- **Cost-safe labs.** Budgets and billing alarms are mandatory from Module 2, and every lab ends with a teardown step.
-
----
-
-## 3. The Project: BMI Health Tracker
-
-The BMI Health Tracker accepts weight, height, age, sex and activity level, calculates BMI, BMI category, basal metabolic rate (BMR) and daily calorie needs, stores each measurement, and charts the BMI trend over time.
-
-### 3.1 Architecture
+The user enters weight, height, age, sex and activity level. The app calculates BMI, BMI category, basal metabolic rate (BMR) and daily calorie needs, stores each measurement, and charts the BMI trend.
 
 ```mermaid
 flowchart LR
-    B["Browser"] -->|"HTTP :5173"| F["Tier 1: Frontend<br/>React 18 + Vite"]
+    B["Browser"] --> F["Tier 1: Frontend<br/>React + Vite :5173"]
     F -->|"/api proxy"| A["Tier 2: Backend<br/>Node.js + Express :3000"]
-    A -->|"pg connection pool<br/>:5432"| D["Tier 3: PostgreSQL<br/>measurements table"]
+    A -->|"pg pool :5432"| D["Tier 3: PostgreSQL<br/>measurements table"]
 ```
 
-| Tier | Component | Technology | Local port | Responsibility |
-|---|---|---|---|---|
-| 1. Web | Frontend | React 18, Vite 5, Axios, Chart.js | 5173 | User interface; calls the API through relative `/api` URLs |
-| 2. App | Backend | Node.js, Express 4, `pg`, `cors`, `dotenv` | 3000 | Validation, BMI/BMR/calorie calculation, REST API |
-| 3. Data | Database | PostgreSQL | 5432 | Stores measurements |
+| Tier | Technology | Local port | Role |
+|---|---|---|---|
+| Frontend | React 18, Vite 5, Axios, Chart.js | 5173 | User interface; calls the API through relative `/api` URLs |
+| Backend | Node.js, Express 4, `pg`, `cors`, `dotenv` | 3000 | Validation, BMI/BMR/calorie calculation, REST API |
+| Database | PostgreSQL | 5432 | Stores measurements |
 
-The browser only talks to the frontend. In development, Vite proxies every request under `/api` to `http://localhost:3000` (see [vite.config.js](app/frontend/vite.config.js)). In later modules Nginx takes over that role.
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/health` | Liveness check |
+| POST | `/api/measurements` | Create a measurement (BMI, BMR and calories are calculated) |
+| GET | `/api/measurements` | List measurements, newest first |
+| GET | `/api/measurements/trends` | Daily average BMI |
 
-### 3.2 Repository layout
+Source layout:
 
 ```text
 app/
-  backend/
-    package.json
-    .env.example              Environment variable template
-    src/
-      server.js               Express setup, CORS, /health, error handlers
-      routes.js               REST endpoints under /api
-      calculations.js         BMI, BMR and calorie logic
-      db.js                   PostgreSQL connection pool
-  database/
-    migrations/
-      001_create_measurements.sql
-  frontend/
-    package.json
-    vite.config.js            Dev server port and /api proxy
-    index.html
-    src/
-      main.jsx, App.jsx, api.js, index.css
-      components/
-        MeasurementForm.jsx   Input form
-        TrendChart.jsx        BMI trend chart
+  backend/    Express API (server.js, routes.js, calculations.js, db.js), .env.example
+  database/   migrations/001_create_measurements.sql
+  frontend/   React app (App.jsx, components/MeasurementForm.jsx, components/TrendChart.jsx)
 ```
-
-### 3.3 REST API
-
-| Method | Path | Purpose | Success response |
-|---|---|---|---|
-| GET | `/health` | Liveness check | `{"status":"ok"}` (plus `environment` outside production) |
-| POST | `/api/measurements` | Create a measurement | `201` with `{"measurement": {...}}` |
-| GET | `/api/measurements` | List measurements, newest first (`limit` max 100, `offset`) | `{"rows": [...]}` |
-| GET | `/api/measurements/trends` | Daily average BMI (`days`, default 30, max 365) | `{"rows": [{"day", "avg_bmi"}]}` |
-
-Request body for `POST /api/measurements`:
-
-| Field | Type | Allowed values |
-|---|---|---|
-| `weightKg` | number | Greater than 20 and less than 500 (database constraint) |
-| `heightCm` | number | Greater than 0 and less than 300 |
-| `age` | number | Greater than 0 and less than 150 |
-| `sex` | string | `male` or `female` |
-| `activity` | string | `sedentary`, `light`, `moderate`, `active`, `very_active` |
-| `measurementDate` | string, optional | `YYYY-MM-DD`; defaults to today |
-
-Invalid input returns `400` with an `error` message. Unexpected failures return `500` with a generic message.
-
-### 3.4 Calculations
-
-- **BMI** = weight (kg) / height (m)², rounded to one decimal place.
-- **BMI category:** below 18.5 is `Underweight`, below 25 is `Normal`, below 30 is `Overweight`, otherwise `Obese`.
-- **BMR (Mifflin-St Jeor):**
-  - Male: `10 × weight + 6.25 × height − 5 × age + 5`
-  - Female: `10 × weight + 6.25 × height − 5 × age − 161`
-- **Daily calories** = BMR × activity multiplier.
-
-| Activity level | Multiplier |
-|---|---|
-| `sedentary` | 1.2 |
-| `light` | 1.375 |
-| `moderate` | 1.55 |
-| `active` | 1.725 |
-| `very_active` | 1.9 |
-
-### 3.5 Database schema
-
-Defined in [001_create_measurements.sql](app/database/migrations/001_create_measurements.sql). Table `measurements`:
-
-| Column | Type | Notes |
-|---|---|---|
-| `id` | `SERIAL` | Primary key |
-| `weight_kg` | `NUMERIC(5,2)` | Check: greater than 20, less than 500 |
-| `height_cm` | `NUMERIC(5,2)` | Check: greater than 0, less than 300 |
-| `age` | `INTEGER` | Check: greater than 0, less than 150 |
-| `sex` | `VARCHAR(10)` | `male` or `female` |
-| `activity_level` | `VARCHAR(30)` | One of the five activity levels |
-| `bmi` | `NUMERIC(4,1)` | Calculated |
-| `bmi_category` | `VARCHAR(30)` | Calculated |
-| `bmr` | `INTEGER` | Calculated |
-| `daily_calories` | `INTEGER` | Calculated |
-| `measurement_date` | `DATE` | Defaults to the current date |
-| `created_at` | `TIMESTAMPTZ` | Defaults to `now()` |
-
-Indexes exist on `measurement_date`, `created_at` and `bmi`.
-
-### 3.6 Backend configuration
-
-The backend reads its settings from environment variables (loaded from `app/backend/.env`).
-
-| Variable | Required | Default | Purpose |
-|---|---|---|---|
-| `DATABASE_URL` | Yes | none | PostgreSQL connection string. The process exits at startup if it is missing. |
-| `PORT` | No | `3000` | API port |
-| `NODE_ENV` | No | `development` | In `production`, CORS allows only `FRONTEND_URL` |
-| `FRONTEND_URL` | No | `http://localhost` | Allowed browser origin when `NODE_ENV=production` |
-| `DB_POOL_SIZE` | No | `20` | Maximum database connections |
 
 ---
 
-## 4. Prerequisites
+## 2. Cloud account and Git repository onboarding
 
-### 4.1 Hardware and accounts
+### 2.1 AWS account
 
-- Laptop or desktop with at least 8 GB RAM, a Core i3 or better, and 256 GB SSD
-- Stable internet connection
-- Email address for account sign-ups
-- Payment card for the AWS account (see [section 5](#5-cloud-account-onboarding-aws))
-- A GitHub account
+AWS is the cloud used from Module 2 onward. Each learner manages their own account, and nothing in this class launches billable resources. The account and its guardrails are prepared now.
 
-### 4.2 Software
+**Create the account**
 
-| Tool | Version | Purpose |
-|---|---|---|
-| Git | Current | Version control |
-| Node.js | 22 LTS (18 or newer works) | Backend and frontend toolchain |
-| PostgreSQL | 15 or newer | Database |
-| Visual Studio Code | Current | IDE |
-| ngrok | Current | Public tunnel to the local application |
+1. Open the AWS sign-up page and choose **Create an AWS account**.
+2. Enter a root user email address and an account name, then verify the email with the code AWS sends.
+3. Set a strong, unique root password.
+4. Choose the **Personal** account type and fill in the contact details.
+5. Add a payment method (a card is required for identity verification) and confirm the phone number.
+6. Choose the **Basic (free) support** plan. If AWS offers a free plan with credits at sign-up, read its conditions, including what happens when the credits or the free period end.
+7. Sign in to the AWS Management Console.
 
-**Windows (PowerShell)**
+**Secure the root user.** The root user has unrestricted access and is used only for account-level tasks.
+
+1. In the console, open the account menu (top right), then **Security credentials**.
+2. Under **Multi-factor authentication (MFA)**, choose **Assign MFA device**, and register an authenticator app or a security key.
+3. Do not create access keys for the root user.
+
+**Create an administrative IAM user.** Daily work uses an IAM identity, never root.
+
+1. Open **IAM**, then **Users**, then **Create user**.
+2. Enable **Provide user access to the AWS Management Console** and set a strong password.
+3. On the permissions step, choose **Attach policies directly** and select `AdministratorAccess`. This is acceptable for the learning environment and is narrowed in Module 2.
+4. Create the user, then register an MFA device for it as well (**Security credentials** of that user).
+5. Sign out of root and sign in with the IAM user, using the account sign-in URL shown on the IAM dashboard.
+
+> To let the IAM user see billing pages, sign in once as root, open **Account**, and enable **IAM user and role access to Billing information**.
+
+**Choose one region.** Pick a region (top right of the console), write it down, and use it for the whole course. Mixing regions is a common cause of "resource not found" errors.
+
+### 2.2 Budget setup
+
+Budgets and billing alarms are mandatory from Module 2. Create the first budget now.
+
+1. Open **Billing and Cost Management**, then **Budgets**, then **Create budget**.
+2. Choose **Use a template (simplified)**.
+3. Create a **Zero spend budget** to be notified as soon as any charge appears, or a **Monthly cost budget** with a small amount (for example 5 to 10 USD).
+4. Enter the email addresses to notify, then choose **Create budget**.
+5. Open **Billing preferences** and enable alerts for Free Tier usage.
+
+Confirm that the confirmation email arrives. Budgets alert after spending happens; they do not stop resources. Resources are stopped or deleted by hand at the end of every lab.
+
+Never store AWS access keys in the repository, in prompts or in screenshots.
+
+### 2.3 Git and GitHub basics
+
+Git records the history of a project. GitHub hosts Git repositories online and is used for pull requests, reviews and, from Module 5, CI/CD.
+
+**Create a GitHub account**
+
+1. Open github.com and choose **Sign up**. Use an email address that is kept long-term.
+2. Verify the email address.
+3. Enable two-factor authentication under **Settings**, then **Password and authentication**.
+
+**Install Git** (Windows PowerShell):
 
 ```powershell
 winget install --id Git.Git -e
-winget install --id OpenJS.NodeJS.LTS -e
-winget install --id PostgreSQL.PostgreSQL.15 -e
-winget install --id Microsoft.VisualStudioCode -e
-winget install --id Ngrok.Ngrok -e
-```
-
-Close and reopen the terminal afterwards so the new commands are on `PATH`. The PostgreSQL installer asks for a password for the `postgres` superuser; store it in a password manager.
-
-**macOS (Homebrew)**
-
-```bash
-brew install git node@22 postgresql@15
-brew install --cask visual-studio-code
-brew install ngrok
-brew services start postgresql@15
-```
-
-**Ubuntu / Debian**
-
-```bash
-sudo apt-get update
-sudo apt-get install -y git postgresql postgresql-contrib curl
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
-sudo apt-get install -y nodejs
-```
-
-Install VS Code from the official download page and ngrok from the ngrok download page.
-
-**Verify the installation**
-
-```bash
 git --version
-node --version
-npm --version
-psql --version
-ngrok version
 ```
 
-Every command should print a version. If `psql` is not found on Windows, add `C:\Program Files\PostgreSQL\15\bin` to `PATH`.
+Close and reopen the terminal afterward.
 
----
+**Set the identity.** Every commit carries this name and email. Use the email that matches the GitHub account (or the `noreply` address shown under GitHub **Settings**, then **Emails**, to keep the real address private).
 
-## 5. Cloud Account Onboarding (AWS)
-
-AWS is the cloud used from Module 2 onward. Each learner manages their own account. Nothing in Live Class 1 launches billable resources, but the account and its guardrails are prepared now.
-
-### 5.1 Create the account
-
-1. Open the AWS sign-up page and create an account with an email address and a strong, unique password.
-2. Add a payment method and complete identity verification.
-3. Choose the Basic (free) support plan.
-
-### 5.2 Secure the root user
-
-The root user has unrestricted access and is used only for account-level tasks.
-
-1. Sign in as the root user and open **Security credentials**.
-2. Enable **multi-factor authentication (MFA)** with an authenticator app or a security key.
-3. Do **not** create access keys for the root user.
-
-### 5.3 Create an administrative IAM user
-
-Daily work uses an IAM identity, never root.
-
-1. Open **IAM → Users → Create user**.
-2. Enable console access and set a strong password.
-3. Attach the `AdministratorAccess` policy for the learning environment. Permissions are narrowed in Module 2.
-4. Enable MFA for this user.
-5. Sign out of root and sign in as the IAM user.
-
-### 5.4 Set a billing guardrail
-
-1. Open **Billing and Cost Management → Budgets → Create budget**.
-2. Choose a **monthly cost budget** with a small threshold (for example 5 to 10 USD).
-3. Add an email alert at 80% of the budget.
-
-Budgets and billing alarms become mandatory in Module 2. Setting one now prevents surprise charges later.
-
-### 5.5 Choose one region
-
-Select one AWS region, keep it for the whole course, and note it. Mixing regions is a common source of "resource not found" errors.
-
-> Never store AWS access keys in the repository, in prompts, or in screenshots.
-
----
-
-## 6. Git Repository Onboarding
-
-### 6.1 Configure Git identity
-
-```bash
+```powershell
 git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 git config --global init.defaultBranch main
+git config --global --list
 ```
 
-### 6.2 Authenticate to GitHub with SSH
+**Authenticate to GitHub.** Use one of the two options.
 
-```bash
-ssh-keygen -t ed25519 -C "you@example.com"
-```
+| Option | Steps |
+|---|---|
+| HTTPS (simplest on Windows) | Clone with an `https://` URL. Git for Windows includes Git Credential Manager, which opens a browser sign-in on the first push |
+| SSH | `ssh-keygen -t ed25519 -C "you@example.com"`, add the contents of `~\.ssh\id_ed25519.pub` under GitHub **Settings**, then **SSH and GPG keys**, then `ssh -T git@github.com` |
 
-Accept the default path and set a passphrase. Then add the public key to GitHub (**Settings → SSH and GPG keys → New SSH key**):
+Never share the private key (the file without `.pub`).
+
+**Create a repository and clone it**
+
+1. On GitHub choose **New repository**. Enter a name (for example `bmi-three-tier-local`), choose **Private**, and add a README if the repository starts empty.
+2. Copy the repository URL.
+3. Clone it:
 
 ```powershell
-# Windows PowerShell
-Get-Content $env:USERPROFILE\.ssh\id_ed25519.pub
+cd C:\path\to\workspace
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
 ```
 
-```bash
-# macOS / Linux
-cat ~/.ssh/id_ed25519.pub
-```
+**Everyday workflow**
 
-Test the connection:
+| Command | Purpose |
+|---|---|
+| `git status` | Show changed and untracked files |
+| `git add <file>` or `git add .` | Stage changes |
+| `git commit -m "message"` | Save the staged changes as a commit |
+| `git push` | Send commits to GitHub |
+| `git pull` | Fetch and merge changes from GitHub |
+| `git log --oneline` | Show commit history |
+| `git diff` | Show unstaged changes |
+| `git switch -c <branch>` | Create and switch to a branch |
 
-```bash
-ssh -T git@github.com
-```
+Use short, descriptive commit messages, for example `docs: add personal AI usage rules`. Module 3 covers branching strategies, pull requests and conventional commits in depth.
 
-A message beginning with `Hi <username>!` confirms success. Never share the private key (the file without `.pub`).
-
-### 6.3 Create and clone the repository
-
-1. Create a new repository on GitHub (private is recommended), for example `ai-native-devops`.
-2. Clone it and enter the folder:
-
-```bash
-git clone git@github.com:<your-username>/ai-native-devops.git
-cd ai-native-devops
-```
-
-3. Copy the course `app/` folder into the repository so the layout matches [section 3.2](#32-repository-layout).
-
-### 6.4 Add a `.gitignore`
-
-Create `.gitignore` in the repository root before the first commit:
+**Add a `.gitignore` before the first commit** so secrets and dependencies never reach the repository:
 
 ```gitignore
 node_modules/
@@ -371,17 +230,16 @@ dist/
 .env
 .env.*
 !.env.example
+.run/
 *.pem
 *.key
 .DS_Store
 ```
 
-This keeps dependencies, build output and secrets out of Git.
+**First commit**
 
-### 6.5 First commit
-
-```bash
-git add .gitignore app
+```powershell
+git add .
 git status
 git commit -m "chore: add BMI health tracker application"
 git push -u origin main
@@ -391,24 +249,46 @@ Always run `git status` before committing and confirm that no `.env` file is sta
 
 ---
 
-## 7. AI Workspace Setup
+## 3. AI coding assistant in the IDE and an AI agent in the terminal
 
-Two complementary tools are set up:
+### 3.1 What gets installed
 
-| Tool | Where it runs | Typical use |
+| Tool | Where it runs | Role |
 |---|---|---|
-| GitHub Copilot (with Claude models available in the model picker) | Inside VS Code | Explaining code, inline suggestions, chat about the open files, edits across files |
-| Claude Code | In the terminal | Multi-step tasks in a repository: reading files, running commands, proposing changes |
+| VS Code with **GitHub Copilot** | IDE | Chat, inline suggestions, edits across files, agent mode |
+| VS Code with **Claude Code** extension | IDE | Chat panel with diffs, plan review and @-mentions |
+| **Claude Code** in the terminal | Terminal | Agent that reads the repository, runs commands and proposes changes |
+| **Claude desktop app** (Code tab) | Desktop | Claude Code with a graphical interface, no terminal needed |
+| **GitHub Copilot app** | Desktop | Agent sessions across repositories, issues and pull requests in one workspace |
 
-The course teaches the workflow (generate, review, verify, gate) rather than a single vendor. The same rules apply to any tool.
+The course teaches the workflow (generate, review, verify, gate), so any tool above can be used. The rules in [section 4](#4-safe-ai-usage-rules) apply to all of them.
 
-### 7.1 GitHub Copilot in VS Code
+### 3.2 Accounts and licences
 
-1. Sign in to GitHub in the browser and confirm that a Copilot plan is active (a free plan or an organization seat both work).
-2. In VS Code, install the **GitHub Copilot** and **GitHub Copilot Chat** extensions.
-3. Choose **Sign in** when prompted and authorize VS Code.
-4. Open the Chat view and use the model picker to select a model. Claude models appear when the plan and organization policy allow them.
-5. Verify with a harmless prompt, with `app/backend/src/calculations.js` open:
+| Account | Requirement |
+|---|---|
+| GitHub Copilot | A GitHub account and a Copilot plan: Copilot Free to start, or a paid individual plan. Students, teachers and open source maintainers may qualify for free access. A work or school seat assigned by an organization also works |
+| Claude (individual) | A paid individual Claude plan (**Pro** or **Max**). The free claude.ai plan does not include Claude Code |
+
+Use personal accounts for this course. Where an employer manages a Copilot or Claude seat, that organization's AI policy applies.
+
+### 3.3 Install VS Code
+
+```powershell
+winget install --id Microsoft.VisualStudioCode -e
+```
+
+Open VS Code, then open the repository folder (**File**, then **Open Folder**). Trust the folder when asked.
+
+### 3.4 VS Code with GitHub Copilot
+
+1. Open the Extensions view (`Ctrl+Shift+X`).
+2. Install **GitHub Copilot** and **GitHub Copilot Chat** (skip any that VS Code already includes).
+3. Choose **Sign in to use Copilot**, then authorize VS Code in the browser with the GitHub account.
+4. Open the Chat view (`Ctrl+Alt+I`).
+5. Use the model picker in the chat box to select a model. Claude models appear there when the plan and organization policy allow them.
+6. Switch between the chat modes (ask, edit, agent) from the mode selector. Start with **Ask**, which does not change files.
+7. Verify with a harmless prompt, with `app/backend/src/calculations.js` open:
 
 ```text
 Explain what calculateMetrics does in this file. Do not change anything.
@@ -416,86 +296,174 @@ Explain what calculateMetrics does in this file. Do not change anything.
 
 A correct answer describes BMI, the Mifflin-St Jeor BMR formula and the activity multipliers.
 
-**Optional: GitHub Copilot CLI** (an agent in the terminal)
+### 3.5 VS Code with Claude Code (individual license)
 
-```bash
-npm install -g @github/copilot
-copilot
-```
-
-Sign in with `/login` on first use.
-
-### 7.2 Claude Code in the terminal
-
-1. Install it (requires Node.js 18 or newer):
-
-```bash
-npm install -g @anthropic-ai/claude-code
-```
-
-2. Start it inside the repository:
-
-```bash
-cd ai-native-devops
-claude
-```
-
-3. Complete the sign-in flow when prompted (an Anthropic account or a supported plan).
-4. Verify with a read-only prompt:
+1. Confirm a Claude **Pro** or **Max** plan on claude.ai.
+2. In VS Code (version 1.94 or later), open the Extensions view, search for **Claude Code** (publisher Anthropic), and choose **Install**. Reload the window if the extension does not appear.
+3. Open a file, then click the **Spark icon** in the editor toolbar (or **Claude Code** in the status bar).
+4. Choose **Sign in** and finish authorization in the browser with the Claude account.
+5. Check the **permission mode** at the bottom of the prompt box and set it to **Manual**, so Claude asks before editing files or running commands. Use **Plan** to review an approach before any change.
+6. Verify with a read-only prompt:
 
 ```text
 Read app/backend/src/routes.js and list the API endpoints with their HTTP methods. Do not modify any file.
 ```
 
-### 7.3 Working rules for both tools
+The extension bundles its own copy of Claude Code for the chat panel. It does not put `claude` on the shell `PATH`; the terminal install in [section 3.6](#36-claude-code-in-the-terminal) does that.
 
-- Keep the tool in **ask-before-acting** mode: it should request confirmation before running commands or editing files.
-- Start in read-only mode (explain, summarize, review) before allowing edits.
-- Open only the files needed. Do not give the tool access to `.env` or key files.
-- Read every proposed command and diff. The rules in [section 8](#8-safe-ai-usage-rules) apply to both tools.
+### 3.6 Claude Code in the terminal
 
-### 7.4 First useful tasks
+Install with the native installer (no administrator rights needed):
 
-| Task | Example prompt |
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+Alternative with WinGet:
+
+```powershell
+winget install Anthropic.ClaudeCode
+```
+
+Open a new terminal window, then verify:
+
+```powershell
+claude --version
+claude doctor
+```
+
+Start it in the repository and sign in with the Claude account (a browser window opens on first use):
+
+```powershell
+cd <repo-name>
+claude
+```
+
+Inside VS Code, open the integrated terminal with `` Ctrl+` `` and run `claude` there.
+
+Verify with a read-only prompt:
+
+```text
+Summarize the architecture of this repository in five bullet points. Do not modify any file.
+```
+
+Installing Git for Windows is recommended; Claude Code then uses Git Bash for shell commands, and falls back to PowerShell otherwise. If `claude` is not recognized after installing, close and reopen the terminal.
+
+### 3.7 Desktop apps
+
+**Claude desktop app**
+
+1. Download the Windows installer from claude.com/download and run it. (There is also a Microsoft Store listing.)
+2. Launch Claude from the Start menu and sign in with the same Claude account.
+3. Open the **Code** tab, choose a **Local** environment, and use **Open folder** to select the repository.
+4. Pick a model, keep the permission mode on **Manual**, and send a read-only prompt such as the one above.
+
+The desktop app includes Claude Code, so Node.js and the terminal install are not needed for the Code tab.
+
+**GitHub Copilot app**
+
+1. Download the Windows installer from the GitHub Copilot app page (github.com/features/ai/github-app).
+2. Open the app and choose **Sign in to GitHub**. Git must be installed.
+3. Connect the repository or local folder (**Open local folder**, **Add GitHub repository** or **Clone repository**).
+4. Start a session in **Interactive** mode, so the agent works with confirmation, and ask for an explanation of the repository first.
+
+Where an organization manages Copilot, the GitHub Copilot app policy must be enabled by the administrator.
+
+**Optional: GitHub Copilot CLI** (a terminal agent from GitHub)
+
+```powershell
+winget install GitHub.Copilot
+copilot
+```
+
+Enter `/login` on first use and confirm that the folder is trusted.
+
+### 3.8 Choosing a tool
+
+| Need | Good fit |
 |---|---|
-| Understand the project | "Summarize the architecture of this repository in five bullet points." |
-| Review an endpoint | "Review POST /api/measurements for validation gaps. List issues only; do not edit." |
-| Explain a failure | "This is the error from the backend log: `<error text without secrets>`. List likely causes, most likely first." |
+| Quick question about the open file, inline suggestions | VS Code with GitHub Copilot |
+| Reviewing diffs and plans next to the code | VS Code with Claude Code |
+| Multi-step task: read files, run commands, propose changes | Claude Code in the terminal |
+| A graphical workspace without a terminal | Claude desktop app |
+| Coordinating agent work across repositories, issues and pull requests | GitHub Copilot app |
 
-Each answer is checked against the code and the actual output before acting on it.
+Most days a single IDE assistant and the terminal agent are enough. Tools change quickly, so the working rules matter more than the product.
+
+### 3.9 Working rules for every tool
+
+- Start read-only (explain, summarize, review) before allowing edits.
+- Keep the tool in **ask-before-acting** mode: it must request confirmation before running commands or editing files.
+- Open only the files needed. Keep `.env`, key files and state files out of the tool's context ([section 4.3](#43-keep-secrets-out-of-the-tools-context)).
+- Read every proposed command and diff before approving it.
+- Check every answer against the code and the real output.
 
 ---
 
-## 8. Safe AI Usage Rules
+## 4. Safe AI usage rules
 
 Three rules apply every time AI is used.
 
 | Rule | Meaning |
 |---|---|
-| 1. Never paste secrets or credentials | No passwords, tokens, keys, `.env` contents, AWS credentials or personal data in any prompt |
-| 2. Verify every command | Read it, check it against documentation or `--help`, look for destructive flags, confirm the target, prefer a dry run |
-| 3. Review every change before applying | Read the full diff, check for secrets and over-broad permissions, run the app and tests, commit in small steps |
+| 1. Never paste secrets or credentials into prompts | No passwords, tokens, keys, `.env` contents, AWS credentials or personal data in any prompt, chat or screenshot |
+| 2. Verify every command | Read it fully, check it against documentation or `--help`, look for destructive flags, confirm the target, prefer a dry run |
+| 3. Review every change before applying it | Read the full diff, check for secrets and over-broad permissions, run the app and tests, commit in small steps |
 
 **Why this matters.** AI output is untrusted until reviewed. A confident but wrong command can delete data, open a security group to the internet or leak a credential. The engineer who applies the output is accountable for it.
 
-### 8.1 Examples
+### 4.1 Examples
 
 | Unsafe | Safe |
 |---|---|
-| Pasting the full `.env` into chat | Pasting the variable names and replacing values with `<PASSWORD>` |
-| Running a suggested `rm -rf` or `DROP TABLE` as is | Reading it, confirming the path or object, running it on a copy first |
+| Pasting the full `.env` into chat | Pasting the variable names with values replaced by `<PASSWORD>` |
+| Running a suggested `rm -rf` or `DROP TABLE` as is | Reading it, confirming the path or object, trying it on a copy first |
 | Accepting a 300-line change without reading it | Asking for a smaller change and reading the diff |
 | Granting `AdministratorAccess` because AI suggested it | Asking for the minimum permissions and checking them against AWS documentation |
+| Pasting an AWS access key to "debug" an error | Pasting the error text only, with account IDs and keys removed |
 
-### 8.2 Commit a personal rules file
+### 4.2 Checklists
+
+**Before running a command**
+
+- [ ] I read the whole command and understand each flag.
+- [ ] I checked it against official documentation or `--help`.
+- [ ] It contains nothing destructive (`rm -rf`, `DROP`, `--force`, `terraform destroy`, `kubectl delete`), or I understand exactly what it removes.
+- [ ] I confirmed the target: folder, AWS account and region, cluster.
+- [ ] I ran a dry run first where one exists.
+
+**Before accepting a change**
+
+- [ ] I read the full diff.
+- [ ] There are no hardcoded secrets, no `0.0.0.0/0` rules, no broad IAM permissions and no unpinned versions.
+- [ ] The application and tests still work.
+- [ ] The change is small enough to revert as one commit.
+
+### 4.3 Keep secrets out of the tool's context
+
+- Keep `.env` and key files in `.gitignore` (see [section 2.3](#23-git-and-github-basics)).
+- In Claude Code, add deny rules for secret files in `.claude/settings.json` in the repository:
+
+```json
+{
+  "permissions": {
+    "deny": ["Read(./.env)", "Read(./.env.*)"]
+  }
+}
+```
+
+- Keep both tools in ask-before-acting mode.
+- Review the tool's privacy and data-sharing settings for each account.
+
+### 4.4 Commit a personal AI usage rules file
 
 A ready-to-adapt template is provided in [AI-USAGE-RULES.md](AI-USAGE-RULES.md).
 
-1. Copy it into the repository root.
+1. Copy it into the root of the repository.
 2. Edit it so it reflects personal tools and habits.
-3. Commit it:
+3. Commit and push it:
 
-```bash
+```powershell
 git add AI-USAGE-RULES.md
 git commit -m "docs: add personal AI usage rules"
 git push
@@ -505,329 +473,106 @@ Committing this file is part of the Live Class 1 goal.
 
 ---
 
-## 9. Run the Application Locally
+## 5. Running the demo application locally and exposing it with ngrok
 
-Run order: database, then backend, then frontend. Use three terminal windows: one for each tier, plus one for commands.
-
-### 9.1 Set up the database
-
-**Step 1. Open an administrative `psql` session**
-
-| OS | Command |
-|---|---|
-| Windows | `psql -U postgres -h localhost` (enter the installer password) |
-| macOS (Homebrew) | `psql postgres` |
-| Linux | `sudo -u postgres psql` |
-
-**Step 2. Create the role and database**
-
-```sql
-CREATE ROLE bmi_user WITH LOGIN PASSWORD '<choose-a-strong-password>';
-CREATE DATABASE bmi_health OWNER bmi_user;
-\q
-```
-
-Use a password without special characters to keep the connection string simple. If special characters are required, URL-encode them in `DATABASE_URL`.
-
-**Step 3. Apply the migration** (from the repository root)
-
-```bash
-psql -U bmi_user -h localhost -d bmi_health -f app/database/migrations/001_create_measurements.sql
-```
-
-The last line of output reads `Migration 001 completed successfully - measurements table created`.
-
-**Step 4. Verify**
-
-```bash
-psql -U bmi_user -h localhost -d bmi_health -c "\dt"
-```
-
-The `measurements` table should be listed.
-
-**Alternative: PostgreSQL in Docker** (when Docker is installed and a native install is not wanted)
-
-```bash
-# macOS / Linux
-docker run --name bmi-db -e POSTGRES_USER=bmi_user -e POSTGRES_PASSWORD=<choose-a-strong-password> -e POSTGRES_DB=bmi_health -p 5432:5432 -v "$(pwd)/app/database/migrations:/docker-entrypoint-initdb.d:ro" -d postgres:15
-```
-
-```powershell
-# Windows PowerShell
-docker run --name bmi-db -e POSTGRES_USER=bmi_user -e POSTGRES_PASSWORD=<choose-a-strong-password> -e POSTGRES_DB=bmi_health -p 5432:5432 -v "${PWD}/app/database/migrations:/docker-entrypoint-initdb.d:ro" -d postgres:15
-```
-
-The migration runs automatically on the first start. Docker is introduced formally in Module 10.
-
-### 9.2 Start the backend
-
-```bash
-cd app/backend
-npm install
-```
-
-Create `app/backend/.env` from the template and edit the values:
-
-```bash
-# macOS / Linux
-cp .env.example .env
-```
-
-```powershell
-# Windows PowerShell
-Copy-Item .env.example .env
-```
-
-Use these values for local development:
-
-```dotenv
-PORT=3000
-NODE_ENV=development
-DATABASE_URL=postgresql://bmi_user:<your-password>@localhost:5432/bmi_health
-FRONTEND_URL=http://localhost:5173
-```
-
-> The template ships with `NODE_ENV=production`, which restricts CORS to `FRONTEND_URL`. Local development uses `development`.
-> The template also names the database `bmidb`. The database created in this guide is `bmi_health`, so `DATABASE_URL` must match it.
-
-Start the server:
-
-```bash
-npm run dev
-```
-
-Expected log output:
-
-```text
-Server running on port 3000
-Environment: development
-API: http://localhost:3000/api
-[OK] Database connected at: <timestamp>
-```
-
-If the database is unreachable the server stays up and logs `[WARN] Database connection failed at startup`.
-
-**Verify the backend** (in a separate terminal)
-
-```bash
-curl http://localhost:3000/health
-```
-
-Expected: `{"status":"ok","environment":"development"}`
-
-Create a measurement:
-
-```bash
-curl -X POST http://localhost:3000/api/measurements \
-  -H "Content-Type: application/json" \
-  -d '{"weightKg":70,"heightCm":175,"age":30,"sex":"male","activity":"moderate"}'
-```
-
-```powershell
-# Windows PowerShell
-Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/measurements `
-  -ContentType "application/json" `
-  -Body '{"weightKg":70,"heightCm":175,"age":30,"sex":"male","activity":"moderate"}'
-```
-
-Expected values in the response for this input:
-
-| Field | Value |
-|---|---|
-| `bmi` | `22.9` |
-| `bmi_category` | `Normal` |
-| `bmr` | `1649` |
-| `daily_calories` | `2556` |
-
-List measurements and trends:
-
-```bash
-curl http://localhost:3000/api/measurements
-curl "http://localhost:3000/api/measurements/trends?days=30"
-```
-
-### 9.3 Start the frontend
-
-In a new terminal:
-
-```bash
-cd app/frontend
-npm install
-npm run dev
-```
-
-Open `http://localhost:5173`.
-
-### 9.4 End-to-end verification
-
-1. The dashboard loads without an error banner.
-2. Submit a measurement through the form.
-3. The new entry appears at the top of the history, with its BMI category.
-4. The trend chart updates.
-5. Confirm the row exists in the database:
-
-```bash
-psql -U bmi_user -h localhost -d bmi_health -c "SELECT id, weight_kg, bmi, bmi_category, measurement_date FROM measurements ORDER BY id DESC LIMIT 5;"
-```
-
-### 9.5 Stop everything
-
-Press `Ctrl+C` in the backend and frontend terminals. Stop the database service or Docker container if it is no longer needed (`docker stop bmi-db`).
-
----
-
-## 10. Expose the Application with ngrok
-
-ngrok creates a temporary public HTTPS URL that forwards to a service on the local machine. It makes the locally running application reachable from another device without deploying it. From Module 2 onward a real deployment on AWS replaces it.
-
-### 10.1 How it fits the architecture
+The BMI Health Tracker runs on the local machine with three parts: PostgreSQL in Docker, the Express backend and the React/Vite frontend. ngrok then publishes the frontend on a temporary public HTTPS URL.
 
 ```mermaid
 flowchart LR
-    P["Any browser on the internet"] -->|"https://random-name.ngrok-free.app"| N["ngrok cloud"]
-    N -->|"secure tunnel"| L["ngrok agent on the local machine"]
-    L -->|"http://localhost:5173"| F["Vite dev server"]
-    F -->|"/api proxy"| A["Express :3000"]
-    A --> D["PostgreSQL :5432"]
+    P["Public browser"] -->|"https://random.ngrok-free.app"| N["ngrok"]
+    N -->|"tunnel"| F["Frontend :5173"]
+    F -->|"/api proxy"| B["Backend :3000"]
+    B -->|":5432"| D["PostgreSQL in Docker"]
 ```
 
-The tunnel points at the **frontend** (port 5173). The Vite proxy forwards `/api` calls to the backend, so the browser stays on a single origin and no CORS change is needed. The backend and database remain private.
+### 5.1 Choose a path
 
-### 10.2 One-time setup
-
-1. Create a free account on the ngrok website.
-2. Copy the authtoken from the ngrok dashboard.
-3. Register it on the machine:
-
-```bash
-ngrok config add-authtoken <YOUR_NGROK_AUTHTOKEN>
-```
-
-The authtoken is a secret. Do not commit it, paste it into a prompt or share it in a screenshot.
-
-### 10.3 Allow the ngrok host in Vite
-
-Vite 5 rejects requests whose `Host` header is not on an allow list, which shows the error `Blocked request. This host is not allowed.` Add the ngrok domains to `server.allowedHosts` in [vite.config.js](app/frontend/vite.config.js):
-
-```js
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-
-export default defineConfig({
-  plugins: [react()],
-  server: {
-    port: 5173,
-    allowedHosts: ['.ngrok-free.app', '.ngrok-free.dev'],
-    proxy: {
-      '/api': {
-        target: 'http://localhost:3000',
-        changeOrigin: true
-      }
-    }
-  }
-});
-```
-
-A leading dot allows the domain and every subdomain. Restart `npm run dev` after saving.
-
-### 10.4 Start the tunnel
-
-With the database, backend and frontend running:
-
-```bash
-ngrok http 5173
-```
-
-ngrok prints a line similar to:
-
-```text
-Forwarding   https://<random-name>.ngrok-free.app -> http://localhost:5173
-```
-
-Open the `https://` URL in a browser. The free plan may show a one-time warning page; choose **Visit Site**. The ngrok inspection UI is available at `http://127.0.0.1:4040` and lists every request that passed through the tunnel.
-
-### 10.5 Verify
-
-1. Open the public URL from a phone on mobile data, or from another browser profile.
-2. Submit a measurement and confirm it appears in the history.
-3. Open `http://127.0.0.1:4040` and confirm that `/api/measurements` calls were recorded with status `200` or `201`.
-
-### 10.6 Security notes
-
-- The URL is **public**. Anyone who has it can use the application and add rows to the database. The application has no authentication.
-- Share the URL only for the duration of the demo, then stop the tunnel with `Ctrl+C`.
-- Never expose the database port (5432) through ngrok.
-- Do not put real personal health data in a publicly exposed demo.
-
----
-
-## 11. Troubleshooting
-
-| Symptom | Likely cause | Fix |
+| Path | Use it when | Guide |
 |---|---|---|
-| Backend exits with `DATABASE_URL environment variable is not set` | `.env` missing, misnamed or in the wrong folder | Create `app/backend/.env`; confirm the filename has no extension and the variable is spelled exactly |
-| `[WARN] Database connection failed at startup` | PostgreSQL not running, wrong host, port or credentials | Start the PostgreSQL service; check `DATABASE_URL`; test with `psql -U bmi_user -h localhost -d bmi_health` |
-| `password authentication failed for user "bmi_user"` | Password in `.env` differs from the role's password | Reset it with `ALTER ROLE bmi_user WITH PASSWORD '<new>';` and update `.env` |
-| `database "bmidb" does not exist` | `.env` copied from the template without changing the database name | Set `DATABASE_URL` to use `bmi_health` |
-| `relation "measurements" does not exist` | Migration not applied | Run the migration from section 9.1, step 3 |
-| `500 Failed to create measurement` with a check constraint message in the backend log | Value outside the allowed range (for example weight of 20 or less) | Use values within the ranges in section 3.3 |
-| `400 Invalid activity level` | `activity` missing or not one of the five allowed strings | Send one of `sedentary`, `light`, `moderate`, `active`, `very_active` |
-| `EADDRINUSE: address already in use :::3000` | Another process uses the port | Stop it, or set a different `PORT` in `.env` and update the Vite proxy target |
-| Frontend shows `Failed to load measurements` | Backend not running, or proxy target mismatch | Check `curl http://localhost:3000/health`; confirm the proxy target in `vite.config.js` |
-| Browser shows a CORS error | `NODE_ENV=production` with a `FRONTEND_URL` that does not match the browser origin | Use `NODE_ENV=development` locally |
-| `Blocked request. This host is not allowed.` | ngrok domain missing from Vite `allowedHosts` | Apply section 10.3 and restart Vite |
-| `ERR_NGROK_4018` or authentication error | Authtoken not configured | Run `ngrok config add-authtoken` (section 10.2) |
-| ngrok URL loads but the data is empty or errors | Tunnel points at port 3000 instead of 5173 | Restart with `ngrok http 5173` |
-| `psql` is not recognized (Windows) | PostgreSQL `bin` folder not on `PATH` | Add `C:\Program Files\PostgreSQL\15\bin` and reopen the terminal |
-| `npm` or `node` is not recognized | Terminal opened before installation | Close and reopen the terminal |
+| Manual | Learning each step; typing every command | [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md) |
+| Automated | One command that validates, starts and verifies everything | [NGROK-IMPLEMENTATION.md](NGROK-IMPLEMENTATION.md) |
 
-When asking an AI tool for help with an error, include the error text and the command that produced it, with passwords and tokens replaced by placeholders.
+Both need Docker Desktop, Node.js and (for the public URL) ngrok with a free account.
+
+### 5.2 Quick reference
+
+**Manual path:** follow [RUN-LOCAL-DOCKER-NGROK.md](RUN-LOCAL-DOCKER-NGROK.md). Part 1 starts the database, creates the backend settings file, starts the backend and frontend, and tests them. Part 2 registers the ngrok authtoken and runs `ngrok http 5173`.
+
+**Automated path** (from the project folder):
+
+```powershell
+.\Start-BmiApp.ps1 -Password (Read-Host -AsSecureString 'DB password') -Expose
+```
+
+Stop everything:
+
+```powershell
+.\Start-BmiApp.ps1 -Stop -StopDatabase
+```
+
+### 5.3 What success looks like
+
+| Check | Expected result |
+|---|---|
+| `http://localhost:3000/health` | `{"status":"ok", ...}` |
+| `http://localhost:5173` | The BMI Health Tracker dashboard loads |
+| Save a measurement (70 kg, 175 cm, age 30, male, moderate) | BMI 22.9, Normal, BMR 1649, 2556 daily calories |
+| Public `https://...ngrok-free.app` URL | The same dashboard, opened from another device |
+
+### 5.4 Notes
+
+- The ngrok URL is public and the app has no login. Share it only while demonstrating, then stop the tunnel.
+- The ngrok authtoken and `app\backend\.env` are secrets. Keep them out of Git, prompts and screenshots.
+- ngrok is used here only to show the running app. From Module 2 the same app is deployed on AWS.
 
 ---
 
-## 12. Completion Checklist
+## Completion checklist
+
+**Roadmap and project**
+
+- [ ] The five milestones and the three homes of the application are understood.
+- [ ] The three tiers, ports and API endpoints of the BMI Health Tracker are understood.
 
 **Cloud and Git**
 
-- [ ] AWS account created, root user protected with MFA
-- [ ] Administrative IAM user created with MFA
-- [ ] Monthly budget with an email alert configured
-- [ ] One AWS region chosen and noted
-- [ ] Git identity configured and GitHub SSH connection tested
-- [ ] Repository created and cloned, with `.gitignore` committed before any `.env` file existed
+- [ ] AWS account created, root user protected with MFA.
+- [ ] Administrative IAM user created with MFA.
+- [ ] Budget with an email alert created, and one region chosen.
+- [ ] GitHub account created with two-factor authentication.
+- [ ] Git installed, identity configured, repository created and cloned.
+- [ ] `.gitignore` committed before any `.env` file existed.
 
 **AI workspace**
 
-- [ ] GitHub Copilot signed in and answering in VS Code
-- [ ] Claude Code installed and answering in the terminal
-- [ ] Both tools verified with read-only prompts
-- [ ] `AI-USAGE-RULES.md` customized, committed and pushed
+- [ ] VS Code with GitHub Copilot signed in and answering.
+- [ ] VS Code with Claude Code signed in and answering.
+- [ ] Claude Code works in the terminal (`claude --version`).
+- [ ] Claude desktop app and GitHub Copilot app installed and signed in.
+- [ ] Permission modes set to ask before acting.
 
-**Application**
+**Safe AI usage**
 
-- [ ] PostgreSQL role, database and `measurements` table created
-- [ ] Backend returns `{"status":"ok"}` from `/health`
-- [ ] A measurement created through the API returns the expected BMI, BMR and calories
-- [ ] Frontend loads at `http://localhost:5173` and can save a measurement
-- [ ] Public ngrok URL opens the application and saves a measurement
-- [ ] Tunnel stopped after the check
+- [ ] The three rules are understood.
+- [ ] `AI-USAGE-RULES.md` customized, committed and pushed.
 
-**Deliverables for this class**
+**Running the application**
 
-1. The application running locally and over ngrok.
-2. A committed personal AI usage rules file.
+- [ ] Database, backend and frontend run locally; a measurement can be saved.
+- [ ] The public ngrok URL opens the application.
+- [ ] The tunnel is stopped after the check.
 
 **Assignment:** set up the AI workspace and write a one-page reflection that maps a target role from the 2026 role map (introduced in Live Class 2).
 
 ---
 
-## 13. What Comes Next
+## What comes next
 
 | Next | Topic |
 |---|---|
 | Module 1, Live Class 2 | DevOps in 2026: roles, skills and how AI changes the job |
 | Module 2 | Linux and AWS fundamentals: EC2, SSH, IAM, Nginx, Route53, HTTPS |
 | Module 3 | Git workflows for teams and AI-assisted troubleshooting |
-| Module 4 | The three-tier application deployed on AWS, which becomes the project thread for the rest of the course |
+| Module 4 | The three-tier application deployed on AWS, the project thread for the rest of the course |
 
-The same code run here locally is deployed to EC2 in Module 4, containerized in Module 10 and moved to Kubernetes in Modules 11 to 13.
+The code run locally here is deployed to EC2 in Module 4, containerized in Module 10 and moved to Kubernetes in Modules 11 to 13.
