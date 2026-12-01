@@ -272,48 +272,113 @@ The course teaches the workflow (generate, review, verify, gate), so any tool ab
 
 Use personal accounts for this course. Where an employer manages a Copilot or Claude seat, that organization's AI policy applies.
 
-### 3.3 Install VS Code
+### 3.3 Install and prepare VS Code
+
+**Install**
 
 ```powershell
 winget install --id Microsoft.VisualStudioCode -e
 ```
 
-Open VS Code, then open the repository folder (**File**, then **Open Folder**). Trust the folder when asked.
+**Prepare the workspace**
 
-### 3.4 VS Code with GitHub Copilot
+1. Start VS Code from the Start menu.
+2. Check the version under **Help**, then **About**. Version 1.94 or later is required for the Claude Code extension. Update with **Help**, then **Check for Updates** if it is older.
+3. Choose **File**, then **Open Folder**, and select the project folder (the folder that contains `app\`).
+4. Choose **Yes, I trust the authors** when VS Code asks about trust. Extensions are limited in Restricted Mode.
+5. Open the integrated terminal with `` Ctrl+` ``. The prompt must end in the project folder.
 
-1. Open the Extensions view (`Ctrl+Shift+X`).
-2. Install **GitHub Copilot** and **GitHub Copilot Chat** (skip any that VS Code already includes).
-3. Choose **Sign in to use Copilot**, then authorize VS Code in the browser with the GitHub account.
-4. Open the Chat view (`Ctrl+Alt+I`).
-5. Use the model picker in the chat box to select a model. Claude models appear there when the plan and organization policy allow them.
-6. Switch between the chat modes (ask, edit, agent) from the mode selector. Start with **Ask**, which does not change files.
-7. Verify with a harmless prompt, with `app/backend/src/calculations.js` open:
+**Success:** the Explorer on the left shows `app`, and the terminal opens in the project folder.
+
+Sections 3.4 to 3.6 install the three tools one at a time. Verify each one before starting the next.
+
+### 3.4 VS Code with GitHub Copilot (IDE assistant)
+
+**Before starting:** a GitHub account with an active Copilot plan (see [section 3.2](#32-accounts-and-licences)). Check at github.com/settings/copilot.
+
+**Install and sign in**
+
+1. Open the Extensions view with `Ctrl+Shift+X`.
+2. Search for **GitHub Copilot** and choose **Install**.
+3. Search for **GitHub Copilot Chat** and install it too, unless VS Code already includes it.
+4. Choose **Sign in to use Copilot** (or the account icon at the bottom left, then **Sign in with GitHub**).
+5. In the browser, choose **Continue** and **Authorize Visual Studio Code**, then return to VS Code.
+
+**Success:** the Copilot icon in the status bar (bottom right) shows no warning, and the account icon lists the GitHub account.
+
+**Use the chat**
+
+1. Open the Chat view with `Ctrl+Alt+I`.
+2. Open the **model picker** in the chat box and select a model. Claude models appear here when the plan and the organization policy allow them.
+3. Open the **mode selector** and choose **Ask**. Ask mode answers questions and does not change files. Edit and Agent modes change files and are used only after the working rules in [section 3.9](#39-working-rules-for-every-tool).
+4. Open `app/backend/src/calculations.js` in the editor.
+5. Send this prompt:
 
 ```text
 Explain what calculateMetrics does in this file. Do not change anything.
 ```
 
-A correct answer describes BMI, the Mifflin-St Jeor BMR formula and the activity multipliers.
+6. Compare the answer with the file. A correct answer describes BMI, the Mifflin-St Jeor BMR formula and the activity multipliers (`sedentary` 1.2 up to `very_active` 1.9).
+
+**Try inline suggestions**
+
+1. In a scratch file, type a comment such as `// function that converts pounds to kilograms`, then press `Enter`.
+2. Grey suggested code appears. Press `Tab` to accept it or `Esc` to reject it.
+3. Read the suggestion before accepting it, then run or test it.
+
+**Success:** chat answers about the open file, and inline suggestions appear while typing.
 
 ### 3.5 VS Code with Claude Code (individual license)
 
-1. Confirm a Claude **Pro** or **Max** plan on claude.ai.
-2. In VS Code (version 1.94 or later), open the Extensions view, search for **Claude Code** (publisher Anthropic), and choose **Install**. Reload the window if the extension does not appear.
-3. Open a file, then click the **Spark icon** in the editor toolbar (or **Claude Code** in the status bar).
-4. Choose **Sign in** and finish authorization in the browser with the Claude account.
-5. Check the **permission mode** at the bottom of the prompt box and set it to **Manual**, so Claude asks before editing files or running commands. Use **Plan** to review an approach before any change.
-6. Verify with a read-only prompt:
+**Before starting:** a paid individual Claude plan (**Pro** or **Max**). The free claude.ai plan does not include Claude Code. Sign in at claude.ai once to confirm the plan.
+
+**Install and sign in**
+
+1. Open the Extensions view with `Ctrl+Shift+X`.
+2. Search for **Claude Code** (publisher **Anthropic**) and choose **Install**.
+3. If the extension does not appear, press `Ctrl+Shift+P` and run **Developer: Reload Window**.
+4. Open any file in the editor. Click the **Spark icon** at the top right of the editor. Without an open file, click **Claude Code** in the status bar (bottom right) instead.
+5. In the panel, choose **Sign in** and finish authorization in the browser with the Claude account.
+6. Return to VS Code. A short onboarding checklist may appear; it can be dismissed.
+
+**Success:** the Claude panel shows a prompt box with the account signed in.
+
+**Set the permission mode before the first prompt**
+
+1. Look at the **mode indicator** at the bottom of the prompt box.
+2. Select **Manual**. Claude then shows a before-and-after diff and waits for approval before every file edit, and asks before running most shell commands.
+3. Use **Plan** when a larger change is needed. Claude describes the steps and waits for approval before changing anything.
+
+**First prompts**
+
+1. Send a read-only prompt:
 
 ```text
 Read app/backend/src/routes.js and list the API endpoints with their HTTP methods. Do not modify any file.
 ```
 
-The extension bundles its own copy of Claude Code for the chat panel. It does not put `claude` on the shell `PATH`; the terminal install in [section 3.6](#36-claude-code-in-the-terminal) does that.
+2. Compare the answer with `routes.js`. It should list `POST /api/measurements`, `GET /api/measurements` and `GET /api/measurements/trends`.
+3. Select a few lines in the editor and press `Alt+K`. This adds the file and line numbers to the prompt as an @-mention, so the question points at exact code.
+4. Type `/` in the prompt box to see the available commands.
 
-### 3.6 Claude Code in the terminal
+**Review a change (practice)**
 
-Install with the native installer (no administrator rights needed):
+1. Ask: `Add a comment above calculateMetrics that explains the BMR formula.`
+2. In **Manual** mode a diff opens. Read it line by line.
+3. Choose **Reject** to discard it, or accept it and then undo with `git restore app/backend/src/calculations.js`.
+
+**Success:** the answers match the code, and file edits only happen after approval.
+
+The extension includes its own copy of Claude Code for the chat panel. It does not put `claude` on the terminal `PATH`; the terminal install in [section 3.6](#36-claude-code-in-the-terminal) does that.
+
+### 3.6 Claude Code in the terminal (AI agent)
+
+The terminal agent reads the repository, proposes changes, and runs commands after approval. It uses the same Claude account as section 3.5.
+
+**Install**
+
+1. Open PowerShell (administrator rights are not needed).
+2. Run the native installer. It prints no progress while it downloads:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
@@ -325,29 +390,69 @@ Alternative with WinGet:
 winget install Anthropic.ClaudeCode
 ```
 
-Open a new terminal window, then verify:
+3. Close the terminal and open a new one, so the new command is on `PATH`.
+4. Verify:
 
 ```powershell
 claude --version
 claude doctor
 ```
 
-Start it in the repository and sign in with the Claude account (a browser window opens on first use):
+`claude --version` prints a version number. `claude doctor` prints read-only diagnostics about the installation.
+
+**Start and sign in**
+
+1. Go to the project folder:
 
 ```powershell
-cd <repo-name>
+cd "<project folder>"
+```
+
+2. Start the agent:
+
+```powershell
 claude
 ```
 
-Inside VS Code, open the integrated terminal with `` Ctrl+` `` and run `claude` there.
+3. On the first start a browser window opens. Sign in with the Claude account and return to the terminal.
+4. If the agent asks whether to trust the folder, read the message and confirm.
 
-Verify with a read-only prompt:
+**First prompts**
 
 ```text
 Summarize the architecture of this repository in five bullet points. Do not modify any file.
 ```
 
-Installing Git for Windows is recommended; Claude Code then uses Git Bash for shell commands, and falls back to PowerShell otherwise. If `claude` is not recognized after installing, close and reopen the terminal.
+Compare the answer with the code. It should name React, Express and PostgreSQL, and the `/api` proxy.
+
+Then ask for a task that needs a command, and watch the approval step:
+
+```text
+List the files in app/backend/src and tell me what each one does.
+```
+
+The agent asks before running a command. Read the exact command before allowing it. Decline anything unfamiliar and ask for an explanation instead.
+
+**Useful commands inside the session**
+
+| Command | Purpose |
+|---|---|
+| `/help` | List the commands |
+| `/status` | Show the version, account and model |
+| `/model` | Change the model |
+| `/login` | Sign in again |
+| `/exit` | Leave the session |
+
+**Run it inside VS Code**
+
+Open the integrated terminal with `` Ctrl+` `` and run `claude` there. VS Code and the agent then work on the same folder.
+
+**Notes**
+
+- Installing Git for Windows is recommended. Claude Code then uses Git Bash for shell commands, and falls back to PowerShell otherwise.
+- If `claude` is not recognized after installing, close and reopen the terminal.
+
+**Success:** `claude --version` prints a version, and the agent answers about the repository and asks before running commands.
 
 ### 3.7 Desktop apps
 
@@ -397,6 +502,38 @@ Most days a single IDE assistant and the terminal agent are enough. Tools change
 - Open only the files needed. Keep `.env`, key files and state files out of the tool's context ([section 4.3](#43-keep-secrets-out-of-the-tools-context)).
 - Read every proposed command and diff before approving it.
 - Check every answer against the code and the real output.
+
+### 3.10 Practice: compare the tools on the same question
+
+This exercise shows why answers are checked before they are trusted.
+
+1. Open `app/backend/src/routes.js`.
+2. Ask each installed tool the same read-only question:
+
+```text
+Which validation checks does POST /api/measurements perform, and which status codes can it return? Do not modify any file.
+```
+
+3. Open `routes.js` and write down the real answer: missing-field check, positive-number check, `calculateMetrics` validation (400), database errors (500), success (201).
+4. For each tool, mark each statement as correct, wrong or missing.
+5. Note which tool was wrong and how the error was detected.
+
+Keep the notes. The same habit is used in the break-fix lab in Module 3, where AI suggestions are verified against logs and documentation.
+
+### 3.11 Troubleshooting
+
+| Problem | Likely cause | Fix |
+|---|---|---|
+| Copilot shows a sign-in prompt or warning icon | Not signed in, or no active plan | Sign in from the account icon; check github.com/settings/copilot |
+| No Claude models in the Copilot model picker | Plan or organization policy does not allow them | Use the Claude Code extension or the terminal agent instead |
+| No inline suggestions | Copilot disabled for the file type, or not signed in | Check the Copilot icon in the status bar |
+| Spark icon not visible | No file open, or VS Code older than 1.94 | Open a file, update VS Code, or run **Developer: Reload Window** |
+| Claude extension does not appear after install | Window not reloaded | Run **Developer: Reload Window** |
+| Claude says the plan does not include Claude Code | Free claude.ai plan | Upgrade to Pro or Max |
+| Claude asks to sign in again | Session expired | Click **Sign in** in the panel, or run `/login` in the terminal |
+| `claude` is not recognized | Terminal opened before the install | Close and reopen the terminal; run `claude doctor` |
+| Install command fails with `403` or a syntax error | Network, proxy or wrong shell | Use PowerShell (the prompt starts with `PS`), or install with `winget install Anthropic.ClaudeCode` |
+| Agent changes files without asking | Permission mode is not Manual | Set the mode to **Manual** or **Plan** |
 
 ---
 
